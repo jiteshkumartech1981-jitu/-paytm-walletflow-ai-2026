@@ -1,0 +1,14 @@
+{
+  "name": "paytm-walletflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paytm WalletFlow — AI-First Everyday Spend Pocket & Surplus Bridge (Hackathon Prototype)",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix backend test"
+  }
+}

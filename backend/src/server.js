@@ -776,13 +776,14 @@ export function createApp(dbPath) {
     res.status(201).json({ missionId: result.lastInsertRowid });
   });
 
-  // Serve built React frontend in single-service production deployments (e.g., Render/Railway)
+  // Serve built React frontend in single-service production deployments (e.g. Render / Railway)
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const frontendDist = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
-  if (fs.existsSync(path.join(frontendDist, 'index.html'))) {
-    app.use(express.static(frontendDist));
-    app.get(/^\/(?!api\/).*/, (_req, res) => {
-      res.sendFile(path.join(frontendDist, 'index.html'));
+  const frontendDistPath = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
+  if (fs.existsSync(frontendDistPath)) {
+    app.use(express.static(frontendDistPath));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      res.sendFile(path.join(frontendDistPath, 'index.html'));
     });
   }
 
