@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -772,6 +775,16 @@ export function createApp(dbPath) {
     );
     res.status(201).json({ missionId: result.lastInsertRowid });
   });
+
+  // Serve built React frontend in single-service production deployments (e.g., Render/Railway)
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const frontendDist = path.resolve(__dirname, '..', '..', 'frontend', 'dist');
+  if (fs.existsSync(path.join(frontendDist, 'index.html'))) {
+    app.use(express.static(frontendDist));
+    app.get(/^\/(?!api\/).*/, (_req, res) => {
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
 
   app.use((err, _req, res, _next) => {
     console.error('[API Error]', err);
