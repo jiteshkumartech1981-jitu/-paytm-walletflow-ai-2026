@@ -2,6 +2,8 @@
 
 > **Hackathon Prototype Notice:** Built for the **Paytm Build for India AI Hackathon – Gurugram (Problem Statement 2: Wallet — Use the Paytm Wallet to Gain Market Share)**. All balances, merchant transactions, reward points, and Paytm Money handoffs use **synthetic demo data** and **simulated flows**. Not affiliated with or connected to live Paytm, PPSL, PPBL, or Paytm Money systems.
 
+**Live Demo:** https://paytm-walletflow-ai.onrender.com/ *(Hosted on Render Free tier — allow ~30–50s on cold wake-up.)*
+
 ---
 
 ## 1. Product Overview
