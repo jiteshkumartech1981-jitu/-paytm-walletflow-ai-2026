@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+backend/.env
+
+# Local SQLite databases
+backend/data/
+*.db
+*.sqlite
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

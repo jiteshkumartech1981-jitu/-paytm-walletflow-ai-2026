@@ -1,0 +1,18 @@
+{
+  "name": "paytm-walletflow-backend",
+  "version": "1.0.0",
+  "description": "Paytm WalletFlow hackathon prototype backend (Express + node:sqlite + Multi-Provider AI)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
